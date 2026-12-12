@@ -1,0 +1,329 @@
+.dashboard-container {
+    background-color: #f9f9f9;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-bottom: 50px;
+}
+
+.dashboard-top-banner {
+    background-color: #2b2b2b;
+    color: white;
+    padding: 20px 5%;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.dashboard-title {
+    font-size: 32px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.dashboard-main-card {
+    display: flex;
+    margin: 0 5%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background: white;
+    margin-top: 0px; /* Keep it attached to banner */
+}
+
+.profile-section {
+    background-color: #3b5560; /* Dark teal */
+    color: white;
+    padding: 40px;
+    width: 250px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add some abstract shapes to profile bg */
+.profile-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0,50 Q25,25 50,50 T100,50 L100,100 L0,100 Z" fill="rgba(255,100,50,0.8)"/></svg>');
+    background-size: cover;
+    background-position: bottom;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    background-color: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid #555;
+}
+
+.profile-name {
+    margin: 0 0 5px 0;
+    font-size: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: #ddd;
+    position: relative;
+    z-index: 2;
+}
+
+.stats-section {
+    display: flex;
+    flex: 1;
+    padding: 40px;
+    justify-content: space-between;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" opacity="0.03"><pattern id="pattern" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="%23000"/></pattern><rect width="100%" height="100%" fill="url(%23pattern)"/></svg>');
+}
+
+.stat-col {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.stat-col:not(:last-child) {
+    border-right: 1px solid #eee;
+}
+
+.stat-heading {
+    font-size: 20px;
+    margin: 0 0 15px 0;
+    color: #000;
+}
+
+.stat-heading::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 3px;
+    background-color: #f5b041;
+    margin-top: 10px;
+}
+
+.stat-subtext {
+    font-size: 16px;
+    color: #333;
+    margin: 10px 0;
+}
+
+.stat-numbers {
+    font-size: 18px;
+    color: #555;
+    margin: 10px 0;
+}
+
+.big-num {
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+}
+
+.add-pref-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.add-pref-btn:hover {
+    background-color: #111;
+}
+
+.learning-path {
+    margin-top: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.path-label {
+    font-size: 12px;
+    color: #666;
+    margin: 0 0 5px 0;
+}
+
+.path-link {
+    font-size: 14px;
+    color: #0070ba;
+    margin: 0 0 5px 0;
+    cursor: pointer;
+}
+
+.path-percent {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+}
+
+.pref-banner {
+    margin: 20px 5%;
+    background-color: #e6f3f7;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+}
+
+.pref-banner strong {
+    font-size: 18px;
+    color: #000;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.pref-banner p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.continue-learning-section {
+    margin: 40px 5%;
+}
+
+.continue-learning-section h2 {
+    font-size: 24px;
+    margin: 0 0 10px 0;
+    font-weight: normal;
+}
+
+.continue-subtext {
+    color: #333;
+    margin: 0 0 20px 0;
+}
+
+.dashboard-tabs {
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 0;
+    cursor: pointer;
+    color: #555;
+    font-size: 16px;
+    position: relative;
+}
+
+.tab.active {
+    font-weight: bold;
+    color: #000;
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #000;
+}
+
+.tab-content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dash-course-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-tag {
+    font-size: 12px;
+    font-weight: bold;
+    color: #005073;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 20px 0;
+    color: #000;
+    flex-grow: 1;
+}
+
+.card-badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.badge-blue { background-color: #0070ba; }
+.badge-purple { background-color: #7b4397; }
+.badge-green { background-color: #2e7d32; }
+
+.card-duration {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+
+.browse-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

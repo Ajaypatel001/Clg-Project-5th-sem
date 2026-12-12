@@ -1,0 +1,80 @@
+.blogs {
+    display: flex; /* Use flexbox */
+    flex-direction: column; /* Stack elements vertically */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    min-height: 10vh; /* Full viewport height */
+    text-align: center; /* Center align heading and content */
+    padding: 20px; /* Add spacing */
+    background-color: #f9f9f9; /* Optional: Background color */
+  }
+  
+  .blogs h1 {
+    font-size: 32px;
+    margin-bottom: 15px; /* Adjust space below the heading */
+    color: #333;
+  }
+  
+  .blogs-cards {
+    display: flex; /* Use flexbox for layout */
+    justify-content: center; /* Center align the cards horizontally */
+    flex-wrap: wrap; /* Wrap cards to the next line if they don't fit */
+    gap: 20px; /* Add space between cards */
+  }
+  
+  .blog-card {
+    background-color: #f9f9f9; /* Light background for the card */
+    padding: 20px;
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+    width: 300px; /* Set a fixed width for consistency */
+    text-align: left; /* Align text to the left inside the card */
+  }
+  .blog-card button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.blog-card button:hover {
+  background-color: #45a049;
+}
+.blog-card button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  background-color: #ff6347; /* Change to your desired color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.blog-card button:hover {
+  background-color: #e55347; /* Darker shade for hover effect */
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column; /* Align elements vertically */
+  align-items: flex-start; /* Align items to the left */
+  gap: 15px; /* Space between elements */
+}
+
+
+
+.blog-card button {
+  padding: 3px 5px;
+  background-color: #414cdd;
+  color: rgb(250, 238, 238);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.blog-card button:hover {
+  background-color: #7b7978d4;
+}

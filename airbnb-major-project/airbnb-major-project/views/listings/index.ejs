@@ -1,0 +1,292 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+/* FILTERS */
+
+#filters{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter{
+  text-align: center;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+.filter:hover{
+  opacity: 1;
+  cursor: pointer;
+}
+
+.filter p{
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.tax-info{
+  display: none;
+}
+
+.texs-toggle{
+  border: 1px solid #222 !important;
+  border-radius: 1rem !important;
+  height: 3.2rem;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  margin-left: auto;   /* RIGHT SIDE LAPTOP */
+}
+
+/* LISTING CARD */
+
+.listing-card{
+  border: none !important;
+  margin-bottom: 2rem;
+  transition: 0.3s;
+}
+
+.listing-card:hover{
+  transform: scale(1.02);
+}
+
+.listing-link{
+  text-decoration: none;
+  color: #222;
+}
+
+.card-img-top{
+  border-radius: 1rem !important;
+  width: 100% !important;
+  height: 18rem !important;
+  object-fit: cover !important;
+}
+
+.card-body{
+  padding-top: 0.8rem;
+  padding-left: 0.3rem;
+}
+
+.card-text{
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.card-img-overlay{
+  opacity: 0;
+}
+
+.card-img-overlay:hover{
+  opacity: 0.15;
+  background-color: white;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:768px){
+
+  #filters{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+    gap: 1.2rem;
+  }
+
+  #filters::-webkit-scrollbar{
+    display: none;
+  }
+
+  .filter{
+    min-width: 85px;
+    flex-shrink: 0;
+  }
+
+  /* GST BOX LEFT SIDE IN MOBILE */
+
+  .texs-toggle{
+    min-width: 240px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .card-img-top{
+    height: 16rem !important;
+  }
+
+}
+
+</style>
+
+<!-- FILTERS -->
+
+<div id="filters">
+
+  <div class="filter">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>Trending</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>Rooms</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Iconic Cities</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Mountain</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-chess-rook"></i></div>
+    <p>Castles</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Pools</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>Farms</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-snowflake"></i></div>
+    <p>Arctic</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-ship"></i></div>
+    <p>Boats</p>
+  </div>
+
+  <!-- TAX TOGGLE -->
+
+  <div class="texs-toggle">
+
+    <div class="form-check form-switch">
+
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      >
+
+      <label
+        class="form-check-label"
+        for="switchCheckDefault"
+      >
+        Display total after taxes
+      </label>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LISTINGS -->
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-5 mt-3">
+
+  <% for(let listing of allListings){ %>
+
+    <div class="col">
+
+      <div class="card listing-card">
+
+        <a
+          href="/listings/<%= listing._id %>"
+          class="listing-link"
+        >
+
+          <img
+            src="<%= listing.image.url %>"
+            class="card-img-top"
+            alt="listing_image"
+          />
+
+          <div class="card-img-overlay"></div>
+
+          <div class="card-body">
+
+            <p class="card-text">
+
+              <b><%= listing.title %></b>
+              <br>
+
+              ₹ <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
+
+              <i class="tax-info">
+                &nbsp;+18% GST
+              </i>
+
+            </p>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  <% } %>
+
+</div>
+
+<!-- JS -->
+
+<script>
+
+  const taxSwitch =
+    document.getElementById("switchCheckDefault");
+
+  const taxInfo =
+    document.getElementsByClassName("tax-info");
+
+  taxSwitch.addEventListener("change", () => {
+
+    for(let info of taxInfo){
+
+      if(
+        info.style.display === "none" ||
+        info.style.display === ""
+      ){
+
+        info.style.display = "inline";
+
+      }else{
+
+        info.style.display = "none";
+
+      }
+
+    }
+
+  });
+
+</script>

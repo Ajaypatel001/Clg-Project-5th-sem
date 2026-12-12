@@ -1,0 +1,372 @@
+/* Arc Style Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 0.8rem 0;
+    z-index: 1000;
+
+    /* Dark Glassmorphism */
+    background: color-mix(in srgb, var(--bg-color) 60%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 5%, transparent);
+
+    /* Subtle Grid Background Pattern */
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--text-primary) 3%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 3%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.intro-mode {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid transparent;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.navbar.intro-mode::before,
+.navbar.intro-mode::after {
+    display: none;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.8s ease;
+}
+
+.navbar.intro-mode .navbar-container {
+    justify-content: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px color-mix(in srgb, var(--text-primary) 20%, transparent);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.intro-mode .logo {
+    font-size: 4.5rem;
+    letter-spacing: 5px;
+    text-shadow: 0 0 40px color-mix(in srgb, var(--text-primary) 50%, transparent);
+    animation: introPulse 2s ease infinite alternate;
+}
+
+@keyframes introPulse {
+    from {
+        transform: scale(0.98);
+        opacity: 0.8;
+    }
+
+    to {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.navbar.intro-mode .nav-links {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.nav-link-btn {
+    color: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background: transparent;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.nav-link-btn:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: opacity 0.8s ease;
+}
+
+.navbar.intro-mode .nav-controls {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+/* View Counter Styling */
+.view-counter-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: color-mix(in srgb, var(--text-primary) 40%, transparent);
+    font-size: 0.85rem;
+    font-family: monospace;
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+/* Button Group */
+.nav-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Circular Glass Buttons */
+.nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: color-mix(in srgb, var(--text-primary) 80%, transparent);
+    font-size: 1rem;
+
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    backdrop-filter: blur(10px);
+
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+}
+
+.nav-icon-btn:hover {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
+}
+
+/* Specific glows on hover */
+.nav-icon-btn[aria-label="GitHub"]:hover {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--text-primary) 15%, transparent);
+}
+
+.nav-icon-btn[aria-label="Toggle Theme"]:hover {
+    box-shadow: 0 0 20px rgba(255, 200, 0, 0.15);
+    /* Warm glow */
+}
+
+.nav-icon-btn[aria-label="About"]:hover {
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.15);
+    /* Blue glow */
+}
+
+.nav-icon-btn[aria-label="View Analytics"]:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.25);
+    /* Pink glow */
+    border-color: rgba(255, 0, 128, 0.5);
+    background: rgba(255, 0, 128, 0.1);
+}
+
+/* Glassmorphism Analytics Modal */
+.info-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.info-modal-content {
+    background: color-mix(in srgb, var(--card-bg) 85%, transparent);
+    /* Dynamic Glass */
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-title {
+    margin-top: 0;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.modal-stat {
+    margin-bottom: 1.5rem;
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+.stat-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    display: block;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 800;
+    /* Gradient text for Arc feel */
+    background: linear-gradient(90deg, #ff0080, #7928ca);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-section-title {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-align: left;
+    margin-left: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.modal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.modal-btn.source {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
+}
+
+.modal-btn.source:hover {
+    background: color-mix(in srgb, var(--text-primary) 20%, transparent);
+}
+
+.modal-btn.portfolio {
+    border: 1px solid color-mix(in srgb, var(--text-primary) 20%, transparent);
+    color: var(--text-secondary);
+}
+
+.modal-btn.portfolio:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.modal-footer {
+    border-top: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+    padding-top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: center;
+}
+
+.modal-footer span {
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Navbar Links */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+}

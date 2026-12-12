@@ -1,0 +1,42 @@
+.container {
+  display: flex; /* Use flexbox for layout */
+  justify-content: flex-start; /* Align items to the left */
+  align-items: flex-start; /* Align items vertically */
+  padding: 20px; /* Add some padding around the container */
+}
+
+.author-list {
+  background-color: #f4f4f4; /* Light grey background */
+  padding: 70px; /* Inner spacing for content */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+  max-width: 200px; /* Maximum width of the container */
+  margin-right: 20px; /* Space to the right of the container */
+}
+
+.author-list h3 {
+  font-size: 26px; /* Heading font size */
+  font-weight: bold; /* Bold heading */
+  margin-bottom: 50px; /* Space below the heading */
+  color: #333; /* Dark grey color */
+}
+
+.author-list ul {
+  list-style-type: none; /* Remove default list styling */
+  padding-left: 0; /* Remove padding from the left */
+}
+
+.author-list ul li {
+  margin-bottom: 20px; /* Space between list items */
+}
+
+.author-list ul li a {
+  color: #007bff; /* Blue color for links */
+  text-decoration: none; /* Remove underline from links */
+  font-size: 18px; /* Link font size */
+  transition: color 0.3s ease-in-out; /* Smooth transition for hover effect */
+}
+
+.author-list ul li a:hover {
+  color: #0056b3; /* Darker blue on hover */
+}

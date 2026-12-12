@@ -1,0 +1,161 @@
+/* Navbar Styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 30px;
+  background: linear-gradient(90deg, #0f0f23, #1a1a2e); /* Gradient for modern look */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Clean, prominent shadow */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Logo Styling */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 70px;
+  height: 70px;
+  margin-right: 10px;
+  border-radius: 50%;
+  border: 2px solid #70b0f4; /* Subtle blue border */
+}
+
+.logo-name {
+  font-size: 25px;
+  font-weight: 700;
+  color: #fff; /* Clean white text */
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  font-size: 21px;
+  font-family: 'Calibri', sans-serif;
+  color: #e0e0e0; /* Neutral light text */
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  background-color: #70b0f4; /* Blue background for hover */
+  color: #0f0f23; /* Contrast navy text */
+  transform: translateY(-2px); /* Slight lift */
+}
+
+.nav-links a.active {
+  background-color: #e94560; /* Coral for active links */
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #414159;
+  padding: 5px 10px;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); /* Inner shadow for depth */
+}
+
+.search-bar input {
+  font-size: 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  width: 200px;
+  padding: 7px;
+}
+
+.search-bar input::placeholder {
+  color: #aaa; /* Subtle placeholder text */
+}
+ 
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Space between logo and menu */
+  align-items: center;
+  padding: 20px 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn {
+  background-color: #969896;
+  color: white;
+  border: none;
+  padding: 1px 10px;
+  font-size: 36px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-left: 250px;
+}
+
+.dropdown-btn:hover {
+  background-color: #45a049;
+}
+
+.dropdown-menu {
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  top: 35px;
+  right: 0; /* Align the dropdown menu to the right */
+}
+
+.dropdown-menu a {
+  color: rgb(109, 50, 50);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-menu a:hover {
+  background-color: #ddd;
+}
+
+/* Hide dropdown by default */
+.dropdown-menu {
+  display: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-name {
+  margin-left: 10px;
+  font-size: 24px;
+  font-weight: bold;
+}

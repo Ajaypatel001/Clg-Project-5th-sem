@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#f3f6f4] text-slate-800 dark:bg-farm-dark dark:text-gray-200 transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  .glow-text {
+    text-shadow: 0 0 10px rgba(44, 253, 154, 0.35), 0 0 20px rgba(44, 253, 154, 0.15);
+  }
+  .glow-box {
+    box-shadow: 0 4px 30px rgba(44, 253, 154, 0.12);
+  }
+}

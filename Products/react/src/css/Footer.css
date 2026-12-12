@@ -1,0 +1,49 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #333;
+  color: white;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.contact-info {
+  flex: 1;
+  text-align: left;
+}
+
+.footer-center {
+  flex: 1;
+  text-align: center;
+}
+
+.social-links {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+}
+
+.social-icon {
+  margin-right: 8px;
+}
+
+.social-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: #ddd;
+}

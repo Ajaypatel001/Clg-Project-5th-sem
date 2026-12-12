@@ -1,0 +1,140 @@
+/* Blog Details Section Styling */
+.blog-details {
+  padding: 30px;
+  background-color: #f5f5f5;
+  font-family: 'Arial', sans-serif;
+}
+
+.blog-details h1 {
+  font-size: 25px;
+  text-align: center;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-family: 'Calibri', sans-serif;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.details-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  margin: 0 auto; 
+  max-width: 500px;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.details-card:hover {
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.details-card p {
+  font-size: 18px;
+  font-family: 'Calibri', sans-serif;
+  line-height: 1.2;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.details-card strong {
+  color: #2d87e8;
+  font-weight: bold;
+  font-family: 'Calibri', sans-serif;
+
+}
+
+.details-card ul {
+  list-style: none;
+  padding-left:0;
+}
+
+.details-card li {
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.details-card li:hover {
+  background-color: #e0e0e0;
+}
+
+.details-card li ul {
+  padding-left: 20px;
+}
+
+.details-card li strong {
+  color: #1a5db0;
+}
+
+.details-card li p {
+  font-size: 16px;
+  color: #3a3939;
+  font-family: 'Calibri', sans-serif;
+}
+
+footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+footer button {
+  background-color: #2d87e8;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+footer button:hover {
+  background-color: #1a5db0;
+  transform: translateY(-2px);
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+  .details-card {
+    padding: 20px;
+  }
+
+  .details-card h1 {
+    font-size: 28px;
+    font-family: 'Calibri', sans-serif;
+
+  }
+
+  .details-card p,
+  .details-card strong {
+    font-size: 16px;
+    font-family: 'Calibri', sans-serif;
+
+  }
+
+  footer button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+}
+.blog-details {
+  text-align: center; /* Center align the heading and content */
+  margin-top: -400px; /* Reduced top margin to bring it closer to the top */
+  padding-top: 20px;
+ 
+}
+
+/* Positioning the like button at the bottom-right of the container */
+.details-card button {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+
